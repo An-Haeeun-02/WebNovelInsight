@@ -6,7 +6,7 @@ from crawler.joara_crawler import JoaraCrawler
 from view.console_error_view import show_info, show_error
 from view.console_analysis_view import show_analysis_summary, show_analysis_preview
 
-TEST_URL = ""
+TEST_URL = "https://www.joara.com/book/1843062"
 
 def main():
     show_info("JoaraCrawler 실시간 테스트 시작")
