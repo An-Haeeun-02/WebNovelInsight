@@ -110,6 +110,8 @@ class JoaraCrawler(BaseCrawler):
         # 작품 기본 정보
         title = soup.select_one(".book-info .title")
         title = title.text.strip() if title else "Untitled"
+        author = soup.select_one(".book-info .nickname .name button")
+        author = author.text.strip() if author else "Unknown"
 
         # 총 지표
         total_views = parse_count(soup.select_one(".book-info .scale .item:nth-of-type(1) .num").text)
@@ -146,6 +148,7 @@ class JoaraCrawler(BaseCrawler):
         # 결과 데이터 구조화
         self.data = {
             "title": title,
+            "author": author,
             "platform": "조아라",
             "total": {
                 "views": {"provided": total_views, "calculated": calculated_total_views},
