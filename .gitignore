@@ -22,3 +22,4 @@ test/samples
 # 출력 결과 엑셀파일
 # =========================================
 outputs/excel_reports/
+data/
